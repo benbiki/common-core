@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 19:08:41 by benbiki           #+#    #+#             */
-/*   Updated: 2026/11/19 19:26:37 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/11/19 21:03:41 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,9 +88,9 @@ static char	*read_from_fd(int fd, char *over, char *buffer)
 
 char	*get_next_line(int fd)
 {
-	static char *over[OPEN_MAX];
-	char *buffer;
-	char *line;
+	static char	*over[OPEN_MAX];
+	char		*buffer;
+	char		*line;
 
 	if (fd < 0 || fd >= OPEN_MAX || BUFFER_SIZE <= 0)
 		return (NULL);
