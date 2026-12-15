@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:02:43 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/13 15:39:22 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/15 19:48:15 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-# define SIMPLE   0
-# define MEDIUM   1
-# define COMPLEX  2
+# define SIMPLE 0
+# define MEDIUM 1
+# define COMPLEX 2
 # define ADAPTIVE 3
 
 typedef struct s_node
@@ -46,6 +46,23 @@ typedef struct s_stacks
 	t_stack			*b;
 }					t_stacks;
 
+// operasion
+
+void				sa(t_stack *a);
+void				sb(t_stack *b);
+void				ss(t_stack *a, t_stack *b);
+
+void				pa(t_stack *a, t_stack *b);
+void				pb(t_stack *a, t_stack *b);
+
+void				ra(t_stack *a);
+void				rb(t_stack *b);
+void				rr(t_stack *a, t_stack *b);
+
+void				rra(t_stack *a);
+void				rrb(t_stack *b);
+void				rrr(t_stack *a, t_stack *b);
+
 int					ft_isspace(int c);
 int					parse_sign(char **arg);
 int					check_duplicate(t_node *head, int c);
@@ -58,12 +75,11 @@ void				add_node(t_node **head, t_node *new_node);
 
 int					error(t_node **head);
 
-
 // strategy
-
-int	parse_options(int ac, char **av, int *sort_type, bool *bench, int *start);
-int	parse_bench(char **av, bool *bench, int *start);
-int	parse_strategy(char **av, int *sort_type, int *start);
-
+int					parse_options(int ac, char **av, int *sort_type,
+						bool *bench, int *start, bool *strategy_set);
+int					parse_strategy(char **av, int *sort_type, int *start,
+						bool *strategy_set);
+int					parse_bench(char **av, bool *bench, int *start);
 
 #endif

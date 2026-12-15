@@ -6,6 +6,12 @@ CPPFLAGS = -Iinclude -ILibft -Ift_printf
 
 SRCS = \
 	src/main.c \
+	src/options/options_utils.c \
+	src/options/parse_options.c \
+	src/operations/push.c \
+	src/operations/reverse_rotate.c \
+	src/operations/rotate.c \
+	src/operations/swap.c \
 	src/parsing/parse_numbers.c \
 	src/parsing/parsing_utils.c \
 	src/stack/stack_utils.c \

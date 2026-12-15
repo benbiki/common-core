@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:14:21 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/13 18:06:01 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/15 19:44:54 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,17 +73,21 @@ int	parse_numbers(int ac, char **av, t_node **head)
 {
 	int		start;
 	int		sort_type;
+	int		result;
 	bool	bench;
+	bool	strategy_set;
 
 	start = 1;
 	bench = false;
+	strategy_set = false;
 	sort_type = ADAPTIVE;
 	if (ac < 2)
 		return (1);
-	parse_options(ac, av, &sort_type, &bench, &start);
+	result = parse_options(ac, av, &sort_type, &bench, &start, &strategy_set);
+	if (result == -1)
+		return (-1);
 	while (start < ac)
 	{
-		parse_bench(av, &bench, &start); // get bench
 		if (parse_argument(av[start], head) == -1)
 			return (-1);
 		start++;
