@@ -16,8 +16,11 @@ SRCS = \
 	src/parsing/parsing_utils.c \
 	src/stack/stack_utils.c \
 	src/error/error.c \
-	src/sorting/sort_chunk.c \
-	src/sorting/sort_small.c \
+	src/sorting/adaptive_sort.c \
+	src/sorting/complex_sort.c \
+	src/sorting/medium_sort.c \
+	src/sorting/simple_sort.c \
+	src/sorting/sort_stacks.c \
 	$(wildcard Libft/*.c) \
 	$(wildcard ft_printf/*.c)
 

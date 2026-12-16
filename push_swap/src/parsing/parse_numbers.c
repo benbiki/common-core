@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:14:21 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/15 19:44:54 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/16 17:25:15 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,23 +69,8 @@ static int	parse_argument(char *arg, t_node **head)
 	return (0);
 }
 
-int	parse_numbers(int ac, char **av, t_node **head)
+int	parse_numbers(int ac, char **av, t_node **head, int start)
 {
-	int		start;
-	int		sort_type;
-	int		result;
-	bool	bench;
-	bool	strategy_set;
-
-	start = 1;
-	bench = false;
-	strategy_set = false;
-	sort_type = ADAPTIVE;
-	if (ac < 2)
-		return (1);
-	result = parse_options(ac, av, &sort_type, &bench, &start, &strategy_set);
-	if (result == -1)
-		return (-1);
 	while (start < ac)
 	{
 		if (parse_argument(av[start], head) == -1)
@@ -94,3 +79,31 @@ int	parse_numbers(int ac, char **av, t_node **head)
 	}
 	return (0);
 }
+
+// int parse_numbers(int ac, char **av, t_node **head, int start)
+// {
+// 	int		start;
+// 	int		sort_type;
+// 	int		result;
+// 	bool	bench;
+// 	bool	strategy_set;
+
+// 	start = 1;
+// 	bench = false;
+// 	strategy_set = false;
+// 	sort_type = ADAPTIVE;
+// 	if (ac < 2)
+// 		return (1);
+// 	result = parse_options(ac, av, &sort_type, &bench, &start, &strategy_set);
+// 	if (result == -1)
+// 		return (-1);
+// 	if (start >= ac)
+// 		return (write(2, "Error\n", 6), -1);
+// 	while (start < ac)
+// 	{
+// 		if (parse_argument(av[start], head) == -1)
+// 			return (-1);
+// 		start++;
+// 	}
+// 	return (0);
+// }

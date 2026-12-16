@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:02:43 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/15 19:48:15 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/16 18:52:29 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,9 @@ typedef struct s_stacks
 	t_stack			*b;
 }					t_stacks;
 
+// stack
+int					initialize_stacks(t_stack *a, t_stack *b, t_node *head);
+
 // operasion
 
 void				sa(t_stack *a);
@@ -66,7 +69,7 @@ void				rrr(t_stack *a, t_stack *b);
 int					ft_isspace(int c);
 int					parse_sign(char **arg);
 int					check_duplicate(t_node *head, int c);
-int					parse_numbers(int ac, char **av, t_node **head);
+int					parse_numbers(int ac, char **av, t_node **head, int start);
 bool				parse_value(char **av, long long *value, int sign);
 
 t_node				*create_node(int value);

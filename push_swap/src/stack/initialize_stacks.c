@@ -1,21 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sort_small.c                                       :+:      :+:    :+:   */
+/*   initialize_stacks.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 12:30:37 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/12 14:17:13 by benbiki          ###   ########.fr       */
+/*   Created: 2026/12/16 18:35:57 by benbiki           #+#    #+#             */
+/*   Updated: 2026/12/16 18:52:00 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+
 #include "push_swap.h"
 
-// parse_options
-
-// check_flags
-
-// get_strategy
-
-// compare_flags
+int initialize_stacks(t_stack *a, t_stack *b, t_node *head)
+{
+    
+}
