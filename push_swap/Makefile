@@ -2,7 +2,7 @@ CC = cc
 NAME = push_swap
 
 CFLAGS = -Wall -Wextra -Werror
-CPPFLAGS = -Iinclude -ILibft -Ift_printf
+CPPFLAGS = -Iinclude -Ilibft -Ift_printf
 
 SRCS = \
 	src/run_program.c \
@@ -25,14 +25,13 @@ SRCS = \
 	src/sorting/medium_sort.c \
 	src/sorting/simple_sort.c \
 	src/sorting/sort_stacks.c \
-	$(wildcard Libft/*.c) \
-	$(wildcard ft_printf/*.c)
 
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
+	$(MAKE) -C libft
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 %.o: %.c
