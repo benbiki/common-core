@@ -46,8 +46,12 @@ typedef struct s_stacks
 	t_stack			*b;
 }					t_stacks;
 
+int	run_program(int ac, char **av);
+
+
 // stack
 int					initialize_stacks(t_stack *a, t_stack *b, t_node *head);
+void				free_stacks(t_stack *a, t_stack *b);
 
 // operasion
 
@@ -84,5 +88,6 @@ int					parse_options(int ac, char **av, int *sort_type,
 int					parse_strategy(char **av, int *sort_type, int *start,
 						bool *strategy_set);
 int					parse_bench(char **av, bool *bench, int *start);
+int 				parse_input(int ac, char **av, t_node **head, int *sort_type, bool *bench);
 
 #endif

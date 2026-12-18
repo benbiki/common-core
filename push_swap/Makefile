@@ -5,6 +5,7 @@ CFLAGS = -Wall -Wextra -Werror
 CPPFLAGS = -Iinclude -ILibft -Ift_printf
 
 SRCS = \
+	src/run_program.c \
 	src/main.c \
 	src/options/options_utils.c \
 	src/options/parse_options.c \
@@ -12,9 +13,12 @@ SRCS = \
 	src/operations/reverse_rotate.c \
 	src/operations/rotate.c \
 	src/operations/swap.c \
+	src/parsing/parse_input.c \
 	src/parsing/parse_numbers.c \
 	src/parsing/parsing_utils.c \
+	src/stack/free_stacks.c \
 	src/stack/stack_utils.c \
+	src/stack/initialize_stacks.c \
 	src/error/error.c \
 	src/sorting/adaptive_sort.c \
 	src/sorting/complex_sort.c \
