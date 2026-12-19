@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   run_program.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 12:20:35 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/16 17:26:45 by benbiki          ###   ########.fr       */
+/*   Created: 2026/12/18 21:08:45 by benbiki           #+#    #+#             */
+/*   Updated: 2026/12/19 08:03:59 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,16 @@ int	run_program(int ac, char **av)
 
 	head = NULL;
 	if (parse_input(ac, av, &head, &sort_type, &bench) == -1)
-		return (0);
+    return (0);
+
 	if (initialize_stacks(&a, &b, head) == -1)
 		return (error(&head));
-    free_stacks(&a, &b);
+
+	assign_indices(&a);
+
+	if (sort_type == SIMPLE)
+		simple_sort(&a, &b);
+
+	free_stacks(&a, &b);
 	return (0);
 }

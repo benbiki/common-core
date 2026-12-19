@@ -1,12 +1,16 @@
-CC = cc
+
 NAME = push_swap
 
+CC = cc
 CFLAGS = -Wall -Wextra -Werror
-CPPFLAGS = -Iinclude -Ilibft -Ift_printf
+CPPFLAGS = -Iinclude -Ilibft -Ilibft/ft_printf -Ilibft/get_next_line
+
+LIBFT_DIR = libft
+LIBFT = $(LIBFT_DIR)/libft.a
 
 SRCS = \
-	src/run_program.c \
 	src/main.c \
+	src/run_program.c \
 	src/options/options_utils.c \
 	src/options/parse_options.c \
 	src/operations/push.c \
@@ -24,25 +28,29 @@ SRCS = \
 	src/sorting/complex_sort.c \
 	src/sorting/medium_sort.c \
 	src/sorting/simple_sort.c \
-	src/sorting/sort_stacks.c \
+	src/sorting/sort_stacks.c
 
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	$(MAKE) -C libft
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+$(NAME): $(OBJS) libft
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+
+libft:
+	$(MAKE) -C $(LIBFT_DIR)
 
 %.o: %.c
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
+	$(MAKE) -C $(LIBFT_DIR) clean
 
-fclean: clean
-	rm -f $(NAME)
+fclean:
+	rm -f $(OBJS) $(NAME)
+	$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re libft

@@ -6,14 +6,13 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:02:43 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/18 19:51:49 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/19 06:29:11 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-// # include "ft_printf.h"
 # include "libft.h"
 # include <limits.h>
 # include <stdbool.h>
@@ -29,6 +28,7 @@
 typedef struct s_node
 {
 	int				value;
+	int				index;
 	struct s_node	*prev;
 	struct s_node	*next;
 }					t_node;
@@ -46,12 +46,17 @@ typedef struct s_stacks
 	t_stack			*b;
 }					t_stacks;
 
-int	run_program(int ac, char **av);
-
+int					run_program(int ac, char **av);
 
 // stack
 int					initialize_stacks(t_stack *a, t_stack *b, t_node *head);
 void				free_stacks(t_stack *a, t_stack *b);
+int					run_program(int ac, char **av);
+
+// sorting
+void				simple_sort(t_stack *a, t_stack *b);
+
+void				assign_indices(t_stack *a);
 
 // operasion
 
@@ -88,6 +93,7 @@ int					parse_options(int ac, char **av, int *sort_type,
 int					parse_strategy(char **av, int *sort_type, int *start,
 						bool *strategy_set);
 int					parse_bench(char **av, bool *bench, int *start);
-int 				parse_input(int ac, char **av, t_node **head, int *sort_type, bool *bench);
+int					parse_input(int ac, char **av, t_node **head,
+						int *sort_type, bool *bench);
 
 #endif
