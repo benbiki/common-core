@@ -24,10 +24,12 @@ SRCS = \
 	src/stack/stack_utils.c \
 	src/stack/initialize_stacks.c \
 	src/error/error.c \
+	src/sorting/simple_sort.c \
+	src/sorting/medium_sort.c \
+	src/sorting/medium_sort_utils.c \
+	src/sorting/sort_utils.c \
 	src/sorting/adaptive_sort.c \
 	src/sorting/complex_sort.c \
-	src/sorting/medium_sort.c \
-	src/sorting/simple_sort.c \
 	src/sorting/sort_stacks.c
 
 OBJS = $(SRCS:.c=.o)
