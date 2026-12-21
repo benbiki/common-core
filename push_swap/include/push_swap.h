@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:02:43 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/20 05:39:25 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/21 06:27:48 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include <limits.h>
 # include <stdbool.h>
 # include <stddef.h>
+# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -60,13 +61,12 @@ void				assign_indices(t_stack *a);
 
 //! meduim
 int					get_chunk_size(int size);
-// int					count_in_chunk(t_stack *a, int min, int max);
-// int					push_one_chunk(t_stack *a, t_stack *b, int min, int max);
 int					push_chunks(t_stack *a, t_stack *b, int chunk_size);
-// int					find_max_position(t_stack *b);
-// void				move_max_to_top(t_stack *b, int position);
 int					push_back(t_stack *a, t_stack *b);
 int					medium_sort(t_stack *a, t_stack *b);
+
+//! complex
+void				radix_sort(t_stack *a, t_stack *b);
 
 //! operasion
 
