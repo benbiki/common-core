@@ -30,7 +30,9 @@ SRCS = \
 	src/sorting/sort_utils.c \
 	src/sorting/adaptive_sort.c \
 	src/sorting/complex_sort.c \
-	src/sorting/sort_stacks.c
+	src/sorting/sort_stacks.c  \
+	src/benchmark/benchmark_utils.c \
+	src/benchmark/benchmark.c
 
 OBJS = $(SRCS:.c=.o)
 

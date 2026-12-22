@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:02:43 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/21 06:27:48 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/22 04:01:12 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,23 @@
 # define COMPLEX 2
 # define ADAPTIVE 3
 
+typedef struct s_bench
+{
+	int				sa;
+	int				sb;
+	int				ss;
+	int				pa;
+	int				pb;
+	int				ra;
+	int				rb;
+	int				rr;
+	int				rra;
+	int				rrb;
+	int				rrr;
+	double			disorder;
+	bool			bench_enabled;
+}					t_bench;
+
 typedef struct s_node
 {
 	int				value;
@@ -36,6 +53,7 @@ typedef struct s_node
 
 typedef struct s_stack
 {
+	t_bench			*bench;
 	t_node			*top;
 	t_node			*bottom;
 	int				size;
@@ -46,11 +64,19 @@ typedef struct s_stacks
 	t_stack			*a;
 	t_stack			*b;
 }					t_stacks;
+
 //! main
 int					run_program(int ac, char **av);
 
+// !Benchmark
+// test and show >>   ./push_swap --simple --bench 3 1 2 > operations.txt 2> benchmark.txt
+int					count_operations(t_stack *a);
+double				calculate_disorder(t_stack *a);
+void				print_benchmark(t_stack *a, int sort_type);
+
 //! stack
-int					initialize_stacks(t_stack *a, t_stack *b, t_node *head);
+int					initialize_stacks(t_stack *a, t_stack *b, t_node *head,
+						t_bench *bench);
 void				free_stacks(t_stack *a, t_stack *b);
 int					run_program(int ac, char **av);
 

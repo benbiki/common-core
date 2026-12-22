@@ -6,11 +6,25 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:59:27 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/19 03:28:57 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/22 03:42:04 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static int	is_sorted(t_stack *a)
+{
+	t_node	*current;
+
+	current = a->top;
+	while (current && current->next)
+	{
+		if (current->value > current->next->value)
+			return (0);
+		current = current->next;
+	}
+	return (1);
+}
 
 static int	find_min_position(t_stack *a)
 {
@@ -65,6 +79,8 @@ void	simple_sort(t_stack *a, t_stack *b)
 {
 	int	min_position;
 
+	if (is_sorted(a))
+		return ;
 	while (a->size > 1)
 	{
 		min_position = find_min_position(a);

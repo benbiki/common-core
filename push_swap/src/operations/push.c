@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:44:42 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/15 19:38:36 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/22 01:23:25 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,10 +39,12 @@ void	pa(t_stack *a, t_stack *b)
 {
 	push_stack(b, a);
 	write(1, "pa\n", 3);
+	a->bench->pa++;
 }
 
 void	pb(t_stack *a, t_stack *b)
 {
 	push_stack(a, b);
 	write(1, "pb\n", 3);
+	a->bench->pb++;
 }
